@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot sulit</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #1e1e24;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .chat-container {
+            width: 100%;
+            max-width: 400px;
+            height: 80vh;
+            background-color: #2a2a35;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .chat-header {
+            background-color: #4f46e5;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .chat-box {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .user-msg {
+            background-color: #4f46e5;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .ai-msg {
+            background-color: #3f3f4e;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .input-area {
+            display: flex;
+            padding: 10px;
+            background-color: #22222b;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background-color: #3f3f4e;
+            color: #fff;
+            outline: none;
+        }
+        button {
+            background-color: #4f46e5;
+            border: none;
+            color: white;
+            padding: 0 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background-color: #4338ca; }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">Jarvis AI Kecil 🤖</div>
+    <div class="chat-box" id="chatBox">
+        <div class="message ai-msg">Halo! Saya AI buatanmu. Coba tanya sesuatu atau sapa saya!</div>
+    </div>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ketik pesan di sini..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()">Kirim</button>
+    </div>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chatBox');
+    const userInput = document.getElementById('userInput');
+
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') sendMessage();
+    }
+
+    function sendMessage() {
+        let text = userInput.value.trim();
+        if (text === '') return;
+
+        // Tampilkan pesan user
+        appendMessage(text, 'user-msg');
+        userInput.value = '';
+
+        // AI berpikir sebentar (efek delay 500ms)
+        setTimeout(() => {
+            let response = generateAIResponse(text);
+            appendMessage(response, 'ai-msg');
+        }, 500);
+    }
+
+    function appendMessage(text, className) {
+        let msgDiv = document.createElement('div');
+        msgDiv.className = `message ${className}`;
+        msgDiv.innerText = text;
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight; // Auto scroll ke bawah
+    }
+
+    // --- Otak AI (Logika Pemrosesan Bahasa Alami Sederhana) ---
+    function generateAIResponse(input) {
+        let kata = input.toLowerCase();
+
+        if (kata.includes('halo') || kata.includes('hai') || kata.includes('p ')) {
+            return "Halo juga! Ada yang bisa saya bantu hari ini?";
+        }
+        if (kata.includes('siapa kamu') || kata.includes('namamu')) {
+            return "Saya adalah AI sederhana yang berjalan di dalam aplikasi Acode Anda!";
+        }
+        if (kata.includes('siapa yang membuatmu') || kata.includes('pencipta')) {
+            return "Saya diciptakan oleh programmer keren yang sedang mengetik di depan layar HP ini!";
+        }
+        if (kata.includes('kabar') || kata.includes('apa kabar')) {
+            return "Saya sebagai AI selalu merasa luar biasa! Bagaimana dengan kabarmu sendiri?";
+        }
+        if (kata.includes('sedih') || kata.includes('galau')) {
+            return "Jangan sedih. Ingat, error di codingan saja bisa diperbaiki, apalagi harimu! Semangat!";
+        }
+        if (kata.includes('hitung') || kata.includes('+') || kata.includes('-') || kata.includes('*') || kata.includes('/')) {
+            try {
+                // Membersihkan teks agar hanya menyisakan angka dan simbol matematika
+                let rumus = kata.replace(/[^0-8+\-*/().]/g, '');
+                if(rumus) {
+                    return `Hasil hitungannya adalah: ${eval(rumus)}`;
+                }
+            } catch(e) {
+                return "Maaf, format hitungan matematikanya salah.";
+            }
+        }
+        
+        // Jawaban jika AI tidak mengerti kata kuncinya
+        return "Hmm, saya belum mengerti maksudnya. Coba tanyakan hal lain seperti 'Siapa namamu?', 'Kabar', atau ketik hitungan matematika seperti '5 + 10'.";
+    }
+</script>
+
+</body>
+</html>
